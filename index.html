@@ -1387,7 +1387,9 @@ function paletaAtual(){ return PALETAS[S && S.paleta] || PALETAS.pastel; }
 let XS = buildXS(PALETAS.pastel);
 function buildXS(pal){
   const P=new DOMParser();
-  const st=P.parseFromString(TPL_STYLES,"application/xml"), th=P.parseFromString(TPL_THEME,"application/xml");
+  // linhas de nível (NÍVEL SUPERIOR:, NÍVEL MÉDIO:...) com cor própria, diferente da linha dos títulos das colunas
+  const SRC = TPL_STYLES.replace('<fgColor theme="8" tint="0.79998168889431442"/>', '<fgColor rgb="FF'+tintHex(pal.tema[4], pal.textoCab?0.35:0.7)+'"/>');
+  const st=P.parseFromString(SRC,"application/xml"), th=P.parseFromString(TPL_THEME,"application/xml");
   const A="http://schemas.openxmlformats.org/drawingml/2006/main";
   const cs=th.getElementsByTagNameNS(A,"clrScheme")[0];
   // no Excel o índice 0 do tema é "Plano de fundo 1" (lt1) e o 1 é "Texto 1" (dk1)
@@ -1421,7 +1423,7 @@ function buildXS(pal){
       h:al?.getAttribute("horizontal")||"general", v:al?.getAttribute("vertical")||"bottom",
       wrap:al?.getAttribute("wrapText")==="1", rot:+(al?.getAttribute("textRotation")||0) }; });
   // styles.xml para o Excel com as cores da paleta já resolvidas (o Excel ignoraria um tema trocado)
-  const base = pal.textoCab ? TPL_STYLES.replace(/<fonts[\s\S]*?<\/fonts>/, s=>s.replace(/<color theme="0"\s*\/>/g, `<color rgb="FF${pal.textoCab}"/>`)) : TPL_STYLES;
+  const base = pal.textoCab ? SRC.replace(/<fonts[\s\S]*?<\/fonts>/, s=>s.replace(/<color theme="0"\s*\/>/g, `<color rgb="FF${pal.textoCab}"/>`)) : TPL_STYLES;
   const stylesRGB = base.replace(/<(color|fgColor|bgColor) theme="(\d+)"(?: tint="([^"]+)")?\s*\/>/g,
     (m,tag,t,tint)=>`<${tag} rgb="FF${corTema(+t, +(tint||0))}"/>`);
   return {xfs, stylesRGB};
