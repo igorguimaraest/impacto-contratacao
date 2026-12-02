@@ -875,6 +875,10 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
     <p class="hint" id="vt-hint">Regra da SEPLAD: (passagens por dia × dias úteis × valor da passagem) − desconto sobre o vencimento base. Se der negativo, o auxílio fica zero.</p>
     <h3>Cálculo do custo anual</h3>
     <p class="hint">Automático pelo período de cada impacto. Remuneração e encargos × (meses + 13º proporcional + 1/3 de férias proporcional); alimentação e transporte × meses.<br>12 meses: 12 + 12/12 + 1/3 × 12/12 = 13,3333…; 6 meses: 6 + 6/12 + 1/3 × 6/12 = 6,6666…</p>
+    <h3>Cores do relatório</h3>
+    <div class="grid">
+      <label class="f">Cores do demonstrativo (tela, PDF e Excel)<select id="s-pal"><option value="pastel">Pastel laranja</option><option value="cinza">Cinza (neutro)</option></select></label>
+    </div>
     <h3>Assinatura</h3>
     <div class="grid">
       <label class="f">Nome<input id="s-sn"></label>
@@ -973,7 +977,7 @@ const GDE_PP = 70;
 function defaultSettings(){
   return {
     v:4,
-    patronal:22, alimentacao:1500, tarifa:4.60, vtPassagens:2, vtDias:22, vtDesconto:6, periodo:12, margem:0,
+    patronal:22, alimentacao:1500, tarifa:4.60, vtPassagens:2, vtDias:22, vtDesconto:6, periodo:12, margem:0, paleta:"pastel",
     lei:"LEI Nº 11.358/2026", cidade:"Belém",
     signNome:"WALDILSON COLINS", signCargo:"Diretor de Gestão de Pessoas",
     interessado:"SEAP", orgao:"SEAP",
@@ -1125,7 +1129,7 @@ window.IMPACTO_TEMA = t => { const esc = /^(escuro|dark)$/i.test(String(t||""));
 { const t = new URLSearchParams(location.search).get("tema"); window.IMPACTO_TEMA(t || "claro"); }
 window.addEventListener("storage",e=>{
   if(e.key==="impcontr:impactos"){ IMP=LS.get("impactos")||{}; if(!$("#v-salvos").classList.contains("hidden")) renderList(); renderSum(); }
-  if(e.key==="impcontr:settings"){ const s=LS.get("settings"); if(s){ S=migrateSettings(s); if(!$("#v-tabelas").classList.contains("hidden")) renderSettings(); refreshDraftFromTables(); } }
+  if(e.key==="impcontr:settings"){ const s=LS.get("settings"); if(s){ S=migrateSettings(s); XS=buildXS(paletaAtual()); if(!$("#v-tabelas").classList.contains("hidden")) renderSettings(); refreshDraftFromTables(); } }
 });
 
 /* ================= Cálculo ================= */
@@ -1369,7 +1373,15 @@ function tintHex(hex,t){
   let R,G,B; if(s===0){R=G=B=l;} else { const q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q; R=hue(p,q,h+1/3); G=hue(p,q,h); B=hue(p,q,h-1/3); }
   return [R,G,B].map(x=>Math.round(Math.min(1,Math.max(0,x))*255).toString(16).padStart(2,"0")).join("").toUpperCase();
 }
-const XS = (()=>{
+// Paletas do relatório. Índices do tema do Excel: 3 = dk2 (quadro do custo mensal), 4 = accent1 (faixas de título e cabeçalhos),
+// 8 = accent5 (linhas de nível e custo anual). textoCab: cor do texto que no modelo é branco sobre as faixas escuras.
+const PALETAS = {
+  pastel: { nome:"Pastel laranja", tema:{3:"E9A06E", 4:"F4B183", 8:"F8CBAD"}, textoCab:"5B2C0E" },
+  cinza:  { nome:"Cinza (neutro)", tema:{3:"404040", 4:"595959", 8:"7F7F7F"}, textoCab:null }
+};
+function paletaAtual(){ return PALETAS[S && S.paleta] || PALETAS.pastel; }
+let XS = buildXS(PALETAS.pastel);
+function buildXS(pal){
   const P=new DOMParser();
   const st=P.parseFromString(TPL_STYLES,"application/xml"), th=P.parseFromString(TPL_THEME,"application/xml");
   const A="http://schemas.openxmlformats.org/drawingml/2006/main";
@@ -1377,15 +1389,17 @@ const XS = (()=>{
   // no Excel o índice 0 do tema é "Plano de fundo 1" (lt1) e o 1 é "Texto 1" (dk1)
   const theme=["lt1","dk1","lt2","dk2","accent1","accent2","accent3","accent4","accent5","accent6","hlink","folHlink"].map(n=>{
     const c=cs.getElementsByTagNameNS(A,n)[0].firstElementChild; return (c.getAttribute("lastClr")||c.getAttribute("val")).toUpperCase(); });
+  Object.entries(pal.tema||{}).forEach(([i,hex])=>theme[+i]=hex);
   const kids=(el,tag)=>el?[...el.children].filter(c=>c.localName===tag):[];
   const one=(el,tag)=>kids(el,tag)[0]||null;
-  const color=el=>{ if(!el) return null;
+  const color=(el,fonte)=>{ if(!el) return null;
+    if(fonte && pal.textoCab && el.getAttribute("theme")==="0" && !el.getAttribute("tint")) return "#"+pal.textoCab;
     if(el.getAttribute("rgb")) return "#"+el.getAttribute("rgb").slice(-6).toUpperCase();
     if(el.getAttribute("theme")!=null) return "#"+tintHex(theme[+el.getAttribute("theme")], +(el.getAttribute("tint")||0));
     return null; };
   const root=st.documentElement;
   const fonts=kids(one(root,"fonts"),"font").map(f=>({ b:!!one(f,"b"), i:!!one(f,"i"),
-    sz:+(one(f,"sz")?.getAttribute("val")||11), name:one(f,"name")?.getAttribute("val")||"Arial", color:color(one(f,"color"))||"#000000" }));
+    sz:+(one(f,"sz")?.getAttribute("val")||11), name:one(f,"name")?.getAttribute("val")||"Arial", color:color(one(f,"color"),true)||"#000000" }));
   const fills=kids(one(root,"fills"),"fill").map(f=>{ const p=one(f,"patternFill"); if(!p) return null;
     const t=p.getAttribute("patternType"); if(!t||t==="none"||t==="gray125") return null;
     return color(one(p,"fgColor"))||color(one(p,"bgColor")); });
@@ -1398,11 +1412,12 @@ const XS = (()=>{
       numFmt:id, acc: id==="44" || /R\$/.test(fmts[id]||""), pct: id==="9"||id==="10", int: id==="1",
       h:al?.getAttribute("horizontal")||"general", v:al?.getAttribute("vertical")||"bottom",
       wrap:al?.getAttribute("wrapText")==="1", rot:+(al?.getAttribute("textRotation")||0) }; });
-  // styles.xml para o Excel com as cores do tema já resolvidas (neutras)
-  const stylesRGB = TPL_STYLES.replace(/<(color|fgColor|bgColor) theme="(\d+)"(?: tint="([^"]+)")?\s*\/>/g,
+  // styles.xml para o Excel com as cores da paleta já resolvidas (o Excel ignoraria um tema trocado)
+  const base = pal.textoCab ? TPL_STYLES.replace(/<fonts[\s\S]*?<\/fonts>/, s=>s.replace(/<color theme="0"\s*\/>/g, `<color rgb="FF${pal.textoCab}"/>`)) : TPL_STYLES;
+  const stylesRGB = base.replace(/<(color|fgColor|bgColor) theme="(\d+)"(?: tint="([^"]+)")?\s*\/>/g,
     (m,tag,t,tint)=>`<${tag} rgb="FF${tintHex(theme[+t], +(tint||0))}"/>`);
   return {xfs, stylesRGB};
-})();
+}
 
 /* ---------- utilidades de colunas ---------- */
 const colL = i => { let s=""; i++; while(i>0){ const m=(i-1)%26; s=String.fromCharCode(65+m)+s; i=Math.floor((i-1)/26); } return s; };
@@ -1837,13 +1852,14 @@ function setPane(k){ tabPane=k;
   document.querySelectorAll(".pills [role=tab]").forEach(b=>{ const on=b.dataset.p===k; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
   document.querySelectorAll("#v-tabelas .pane").forEach(p=>{ const on=p.id==="pn-"+k; p.hidden=!on; p.classList.toggle("on",on); }); }
 function renderSettings(){
-  const m={"#s-pat":"patronal","#s-ali":"alimentacao","#s-tar":"tarifa","#s-vtdc":"vtDesconto","#s-vtp":"vtPassagens","#s-vtd":"vtDias","#s-per":"periodo","#s-mar":"margem","#s-lei":"lei","#s-cid":"cidade","#s-sn":"signNome","#s-sc":"signCargo"};
+  const m={"#s-pat":"patronal","#s-ali":"alimentacao","#s-tar":"tarifa","#s-vtdc":"vtDesconto","#s-vtp":"vtPassagens","#s-vtd":"vtDias","#s-per":"periodo","#s-mar":"margem","#s-pal":"paleta","#s-lei":"lei","#s-cid":"cidade","#s-sn":"signNome","#s-sc":"signCargo"};
   const NUM_S=new Set(["patronal","alimentacao","tarifa","periodo","margem","vtDesconto","vtPassagens","vtDias"]);
   const VT_S=new Set(["tarifa","vtDesconto","vtPassagens","vtDias"]);   // mudam o auxílio-transporte de todos os cargos
   for(const sel in m){ const el=$(sel), k=m[sel]; el.value= NUM_S.has(k) ? fv(k,S[k]) : S[k];
     el.onchange=()=>{
       if(k==="periodo"){ const t=el.value.trim(), v=+t; if(!(/^\d+$/.test(t) && v>=1 && v<=60)){ toast("O período deve ser um número inteiro de 1 a 60 meses"); el.value=S.periodo; return; } }
-      S[k] = NUM_S.has(k) ? (numK(k,el.value)??0) : el.value; if(NUM_S.has(k)) el.value=fv(k,S[k]); saveSettingsSoon();
+      S[k] = NUM_S.has(k) ? (numK(k,el.value)??0) : el.value;
+      if(k==="paleta"){ XS=buildXS(paletaAtual()); toast("Cores do demonstrativo: "+paletaAtual().nome); } if(NUM_S.has(k)) el.value=fv(k,S[k]); saveSettingsSoon();
       if(VT_S.has(k)) redesenharMantendoFoco("#v-tabelas",()=>{ renderSettings(); refreshDraftFromTables(); }); else syncParamsToDraft(); }; }
   { const vh=$("#vt-hint"); if(vh) vh.innerHTML = "Regra da SEPLAD: (passagens por dia × dias úteis × valor da passagem) − desconto sobre o vencimento base. Se der negativo, o auxílio fica zero.<br>Hoje: " +
       NIVEIS.map(nv=>`${NIVEL_NOME[nv]} ${brl(calcTransp(S.niveis[nv].venc))}`).join("; ") + "."; }
@@ -2033,7 +2049,7 @@ $("#imp").onchange=async e=>{
 
 // ao entrar num campo de valor, seleciona tudo para facilitar a digitação
 document.addEventListener("focusin",e=>{ const t=e.target; if(t.matches && t.matches('input[inputmode="decimal"]')) setTimeout(()=>{ try{t.select();}catch(_){} },0); });
-(async()=>{ await initStorage(); renderAll(); refreshDraftFromTables(true);
+(async()=>{ await initStorage(); XS=buildXS(paletaAtual()); renderAll(); refreshDraftFromTables(true);
   if(S._avisoGDE){ delete S._avisoGDE; saveSettings();
     ask("Nova gratificação: GDE", "<p>O <b>Policial Penal</b> passou a ter a <b>GDE (Gratificação de Dedicação Exclusiva) de 70%</b> do vencimento base, que entra na remuneração, nos encargos, no 13º e nas férias.</p><p class='hint'>Enquanto a lei não estiver valendo, coloque <b>0%</b> em Tabelas e encargos → Exceções → GDE %.</p>", "Entendi"); } })();
 </script>
