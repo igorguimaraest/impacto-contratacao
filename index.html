@@ -877,7 +877,7 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
     <p class="hint">Automático pelo período de cada impacto. Remuneração e encargos × (meses + 13º proporcional + 1/3 de férias proporcional); alimentação e transporte × meses.<br>12 meses: 12 + 12/12 + 1/3 × 12/12 = 13,3333…; 6 meses: 6 + 6/12 + 1/3 × 6/12 = 6,6666…</p>
     <h3>Cores do relatório</h3>
     <div class="grid">
-      <label class="f">Cores do demonstrativo (tela, PDF e Excel)<select id="s-pal"><option value="pastel">Pastel laranja</option><option value="cinza">Cinza (neutro)</option></select></label>
+      <label class="f">Cores do demonstrativo (tela, PDF e Excel)<select id="s-pal"></select></label>
     </div>
     <h3>Assinatura</h3>
     <div class="grid">
@@ -1376,7 +1376,12 @@ function tintHex(hex,t){
 // Paletas do relatório. Índices do tema do Excel: 3 = dk2 (quadro do custo mensal), 4 = accent1 (faixas de título e cabeçalhos),
 // 8 = accent5 (linhas de nível e custo anual). textoCab: cor do texto que no modelo é branco sobre as faixas escuras.
 const PALETAS = {
-  pastel: { nome:"Pastel laranja", tema:{3:"E9A06E", 4:"F4B183", 8:"F8CBAD"}, textoCab:"5B2C0E" },
+  salvia:   { nome:"Verde-sálvia",    tema:{3:"9DBB96", 4:"C3D9BC", 8:"D3E4CD"}, textoCab:"2F4A2A" },
+  lavanda:  { nome:"Lavanda",         tema:{3:"AE9FC6", 4:"D2C8E3", 8:"DED6EC"}, textoCab:"3E3156" },
+  areia:    { nome:"Areia",           tema:{3:"C7B28C", 4:"E0D3B8", 8:"EAE0CC"}, textoCab:"4A3B1F" },
+  rosa:     { nome:"Rosa antigo",     tema:{3:"D9A3A3", 4:"EDC9C9", 8:"F3D9D9"}, textoCab:"5E2A2A" },
+  manteiga: { nome:"Amarelo-manteiga",tema:{3:"DCC673", 4:"F2E3A6", 8:"F6EBC2"}, textoCab:"5C4A00" },
+  pastel:   { nome:"Pastel laranja",  tema:{3:"E9A06E", 4:"F4B183", 8:"F8CBAD"}, textoCab:"5B2C0E" },
   cinza:  { nome:"Cinza (neutro)", tema:{3:"404040", 4:"595959", 8:"7F7F7F"}, textoCab:null }
 };
 function paletaAtual(){ return PALETAS[S && S.paleta] || PALETAS.pastel; }
@@ -1852,6 +1857,7 @@ function setPane(k){ tabPane=k;
   document.querySelectorAll(".pills [role=tab]").forEach(b=>{ const on=b.dataset.p===k; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
   document.querySelectorAll("#v-tabelas .pane").forEach(p=>{ const on=p.id==="pn-"+k; p.hidden=!on; p.classList.toggle("on",on); }); }
 function renderSettings(){
+  { const sp=$("#s-pal"); if(sp && !sp.options.length) sp.innerHTML=Object.entries(PALETAS).map(([k,p])=>`<option value="${k}">${p.nome}</option>`).join(""); }
   const m={"#s-pat":"patronal","#s-ali":"alimentacao","#s-tar":"tarifa","#s-vtdc":"vtDesconto","#s-vtp":"vtPassagens","#s-vtd":"vtDias","#s-per":"periodo","#s-mar":"margem","#s-pal":"paleta","#s-lei":"lei","#s-cid":"cidade","#s-sn":"signNome","#s-sc":"signCargo"};
   const NUM_S=new Set(["patronal","alimentacao","tarifa","periodo","margem","vtDesconto","vtPassagens","vtDias"]);
   const VT_S=new Set(["tarifa","vtDesconto","vtPassagens","vtDias"]);   // mudam o auxílio-transporte de todos os cargos
