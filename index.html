@@ -582,7 +582,7 @@ button.nm:focus-visible{outline:2px solid var(--pri);outline-offset:4px}
 .pgacts{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 button.b.lnk{border-color:transparent;background:none}
 button.b.lnk:hover{background:var(--sel)}
-.g-proc{grid-template-columns:1.3fr 1fr 1fr .8fr .8fr 1fr}
+.g-proc{grid-template-columns:1.3fr 1fr 1fr .8fr 1fr}
 input.inv{border-color:#C0392B!important;box-shadow:0 0 0 3px rgba(192,57,43,.18)!important}
 .sumbar.rs-visivel{opacity:0;pointer-events:none;transform:translate(-50%,12px)}
 .sumbar{transition:opacity .2s,transform .2s}
@@ -701,6 +701,12 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
 .zmenu button[aria-checked="true"]{color:var(--title);font-weight:700}
 .zmenu button[aria-checked="true"]::after{content:"✓"}
 .zmenu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.cmenu{left:auto;right:0;transform:none;min-width:240px}
+.cmenu button{justify-content:flex-start;gap:10px}
+.cmenu button[aria-checked="true"]::after{margin-left:auto}
+.cmenu .sws{display:inline-flex;gap:3px}
+.cmenu .sws i{width:14px;height:14px;border-radius:4px;border:1px solid rgba(0,0,0,.1);display:block}
+.cdot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block}
 .seg{display:inline-flex;background:var(--row);border:1px solid var(--line);border-radius:999px;padding:3px}
 .seg button{font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:none;border:0;border-radius:999px;padding:7px 14px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed="true"]{background:var(--title);color:#fff}
@@ -766,7 +772,6 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
       <label class="f">Interessado<input id="i-int"></label>
       <label class="f">Órgão<input id="i-org"></label>
       <label class="f">Período em meses<input id="i-per" type="number" min="1" max="60" step="1" inputmode="numeric"></label>
-      <label class="f">Margem de segurança (%)<input id="i-mar" inputmode="decimal" placeholder="0%"></label>
       <label class="f">Data do documento<input id="i-data" type="date"></label>
     </div>
     <div class="grid" style="margin-top:14px">
@@ -801,7 +806,8 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
           <button type="button" role="menuitemradio" aria-checked="false" data-zset="1.5">150%</button>
         </div></div><button class="ib" id="z-in" aria-label="Aumentar zoom"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
       <span class="sep" aria-hidden="true"></span>
-      <button class="b" id="btn-print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button><button class="b" id="btn-xls"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>Exportar .xlsx</button><button class="b pri" id="btn-pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar PDF</button>
+      <div class="zpop"><button type="button" class="b" id="btn-cor" aria-haspopup="menu" aria-expanded="false" aria-controls="cmenu" title="Escolher as cores do demonstrativo"><span class="cdot" id="cor-dot" aria-hidden="true"></span>Cores</button>
+        <div class="zmenu cmenu" id="cmenu" role="menu" aria-label="Cores do demonstrativo" hidden></div></div><button class="b" id="btn-print"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>Imprimir</button><button class="b" id="btn-xls"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/></svg>Exportar .xlsx</button><button class="b pri" id="btn-pdf"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Exportar PDF</button>
     </div>
     <span class="hint" id="pdf-msg" role="status"></span>
   </div>
@@ -861,7 +867,7 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
       <label class="f">Encargos patronais<input id="s-pat" inputmode="decimal"></label>
       <label class="f">Auxílio-alimentação por servidor<input id="s-ali" inputmode="decimal"></label>
       <label class="f">Período padrão em meses<input id="s-per" type="number" min="1" max="60" step="1" inputmode="numeric"></label>
-      <label class="f">Margem de segurança padrão (%)<input id="s-mar" inputmode="decimal"></label>
+      <label class="f">Margem de segurança (%)<input id="s-mar" inputmode="decimal"></label>
       <label class="f">Lei citada na nota 1<input id="s-lei"></label>
       <label class="f">Cidade da assinatura<input id="s-cid"></label>
     </div>
@@ -875,10 +881,6 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
     <p class="hint" id="vt-hint">Regra da SEPLAD: (passagens por dia × dias úteis × valor da passagem) − desconto sobre o vencimento base. Se der negativo, o auxílio fica zero.</p>
     <h3>Cálculo do custo anual</h3>
     <p class="hint">Automático pelo período de cada impacto. Remuneração e encargos × (meses + 13º proporcional + 1/3 de férias proporcional); alimentação e transporte × meses.<br>12 meses: 12 + 12/12 + 1/3 × 12/12 = 13,3333…; 6 meses: 6 + 6/12 + 1/3 × 6/12 = 6,6666…</p>
-    <h3>Cores do relatório</h3>
-    <div class="grid">
-      <label class="f">Cores do demonstrativo (tela, PDF e Excel)<select id="s-pal"></select></label>
-    </div>
     <h3>Assinatura</h3>
     <div class="grid">
       <label class="f">Nome<input id="s-sn"></label>
@@ -1216,9 +1218,6 @@ function bindHeader(){
     }
     el.oninput=()=>{ cur[map[sel]] = el.value; saveDraft(); renderSum(); };
   }
-  // margem de segurança do impacto: ao editar aqui, deixa de seguir a margem padrão das Tabelas
-  const mar=$("#i-mar"); mar.value=fmtPct(cur.margem||0);
-  mar.onchange=()=>{ cur.margem=Math.max(0,num(mar.value,true)??0); cur.margemMan=true; mar.value=fmtPct(cur.margem); saveDraft(); renderSum(); };
   // PAE: só números; "E-" e a "/" depois do ano (4 dígitos) entram sozinhos
   const pae=$("#i-pae");
   pae.oninput=(e)=>{
@@ -1395,12 +1394,16 @@ function buildXS(pal){
   const theme=["lt1","dk1","lt2","dk2","accent1","accent2","accent3","accent4","accent5","accent6","hlink","folHlink"].map(n=>{
     const c=cs.getElementsByTagNameNS(A,n)[0].firstElementChild; return (c.getAttribute("lastClr")||c.getAttribute("val")).toUpperCase(); });
   Object.entries(pal.tema||{}).forEach(([i,hex])=>theme[+i]=hex);
+  // no modelo, as linhas e as faixas claras são cinzas (branco escurecido); nas paletas coloridas viram tons da própria paleta
+  const corTema=(t,tint)=>{
+    if(t===0 && tint<0 && pal.textoCab){ return tint>-0.1 ? tintHex(theme[8],0.72) : tintHex(theme[3],0.45); }
+    return tintHex(theme[t], tint); };
   const kids=(el,tag)=>el?[...el.children].filter(c=>c.localName===tag):[];
   const one=(el,tag)=>kids(el,tag)[0]||null;
   const color=(el,fonte)=>{ if(!el) return null;
     if(fonte && pal.textoCab && el.getAttribute("theme")==="0" && !el.getAttribute("tint")) return "#"+pal.textoCab;
     if(el.getAttribute("rgb")) return "#"+el.getAttribute("rgb").slice(-6).toUpperCase();
-    if(el.getAttribute("theme")!=null) return "#"+tintHex(theme[+el.getAttribute("theme")], +(el.getAttribute("tint")||0));
+    if(el.getAttribute("theme")!=null) return "#"+corTema(+el.getAttribute("theme"), +(el.getAttribute("tint")||0));
     return null; };
   const root=st.documentElement;
   const fonts=kids(one(root,"fonts"),"font").map(f=>({ b:!!one(f,"b"), i:!!one(f,"i"),
@@ -1420,7 +1423,7 @@ function buildXS(pal){
   // styles.xml para o Excel com as cores da paleta já resolvidas (o Excel ignoraria um tema trocado)
   const base = pal.textoCab ? TPL_STYLES.replace(/<fonts[\s\S]*?<\/fonts>/, s=>s.replace(/<color theme="0"\s*\/>/g, `<color rgb="FF${pal.textoCab}"/>`)) : TPL_STYLES;
   const stylesRGB = base.replace(/<(color|fgColor|bgColor) theme="(\d+)"(?: tint="([^"]+)")?\s*\/>/g,
-    (m,tag,t,tint)=>`<${tag} rgb="FF${tintHex(theme[+t], +(tint||0))}"/>`);
+    (m,tag,t,tint)=>`<${tag} rgb="FF${corTema(+t, +(tint||0))}"/>`);
   return {xfs, stylesRGB};
 }
 
@@ -1857,15 +1860,14 @@ function setPane(k){ tabPane=k;
   document.querySelectorAll(".pills [role=tab]").forEach(b=>{ const on=b.dataset.p===k; b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1; });
   document.querySelectorAll("#v-tabelas .pane").forEach(p=>{ const on=p.id==="pn-"+k; p.hidden=!on; p.classList.toggle("on",on); }); }
 function renderSettings(){
-  { const sp=$("#s-pal"); if(sp && !sp.options.length) sp.innerHTML=Object.entries(PALETAS).map(([k,p])=>`<option value="${k}">${p.nome}</option>`).join(""); }
-  const m={"#s-pat":"patronal","#s-ali":"alimentacao","#s-tar":"tarifa","#s-vtdc":"vtDesconto","#s-vtp":"vtPassagens","#s-vtd":"vtDias","#s-per":"periodo","#s-mar":"margem","#s-pal":"paleta","#s-lei":"lei","#s-cid":"cidade","#s-sn":"signNome","#s-sc":"signCargo"};
+  const m={"#s-pat":"patronal","#s-ali":"alimentacao","#s-tar":"tarifa","#s-vtdc":"vtDesconto","#s-vtp":"vtPassagens","#s-vtd":"vtDias","#s-per":"periodo","#s-mar":"margem","#s-lei":"lei","#s-cid":"cidade","#s-sn":"signNome","#s-sc":"signCargo"};
   const NUM_S=new Set(["patronal","alimentacao","tarifa","periodo","margem","vtDesconto","vtPassagens","vtDias"]);
   const VT_S=new Set(["tarifa","vtDesconto","vtPassagens","vtDias"]);   // mudam o auxílio-transporte de todos os cargos
   for(const sel in m){ const el=$(sel), k=m[sel]; el.value= NUM_S.has(k) ? fv(k,S[k]) : S[k];
     el.onchange=()=>{
       if(k==="periodo"){ const t=el.value.trim(), v=+t; if(!(/^\d+$/.test(t) && v>=1 && v<=60)){ toast("O período deve ser um número inteiro de 1 a 60 meses"); el.value=S.periodo; return; } }
       S[k] = NUM_S.has(k) ? (numK(k,el.value)??0) : el.value;
-      if(k==="paleta"){ XS=buildXS(paletaAtual()); toast("Cores do demonstrativo: "+paletaAtual().nome); } if(NUM_S.has(k)) el.value=fv(k,S[k]); saveSettingsSoon();
+      if(NUM_S.has(k)) el.value=fv(k,S[k]); saveSettingsSoon();
       if(VT_S.has(k)) redesenharMantendoFoco("#v-tabelas",()=>{ renderSettings(); refreshDraftFromTables(); }); else syncParamsToDraft(); }; }
   { const vh=$("#vt-hint"); if(vh) vh.innerHTML = "Regra da SEPLAD: (passagens por dia × dias úteis × valor da passagem) − desconto sobre o vencimento base. Se der negativo, o auxílio fica zero.<br>Hoje: " +
       NIVEIS.map(nv=>`${NIVEL_NOME[nv]} ${brl(calcTransp(S.niveis[nv].venc))}`).join("; ") + "."; }
@@ -1911,7 +1913,7 @@ function renderSettings(){
 function refreshDraftFromTables(startup){
   if(cur.congelado){ renderLevels(); renderSum(); return; }   // aberto do Histórico: mantém os valores da época
   cur.params={patronal:S.patronal, alimentacao:S.alimentacao, tarifa:S.tarifa, lei:S.lei, cidade:S.cidade, signNome:S.signNome, signCargo:S.signCargo};
-  if(!cur.id && !cur.margemMan){ cur.margem=S.margem||0; const mi=$("#i-mar"); if(mi) mi.value=fmtPct(cur.margem); }
+  cur.margem=S.margem||0;   // margem de segurança vem sempre de Tabelas e encargos
   if(!cur.id && !cur.periodoMan){ cur.periodo=S.periodo||12; const pi=$("#i-per"); if(pi) pi.value=cur.periodo; }
   cur.linhas.forEach(l=>{ const c=S.cargos.find(c=>sameCargo(l,c)); if(c){ l.nivel=c.nivel; if(!(l.man&&l.man.nome)) l.nome=c.nome; } const base=c?cargoParams(c):nivelParams(l.nivel);
     VAL_KEYS.forEach(k=>{ if(!(l.man&&l.man[k])) l[k]=base[k]??0; }); });
@@ -1944,7 +1946,7 @@ function syncParamsToDraft(){
   // encargos, alimentação, tarifa, 13º/férias, lei e assinatura: o impacto na tela acompanha na hora
   if(cur.congelado){ renderSum(); return; }
   cur.params={patronal:S.patronal, alimentacao:S.alimentacao, tarifa:S.tarifa, lei:S.lei, cidade:S.cidade, signNome:S.signNome, signCargo:S.signCargo};
-  if(!cur.id && !cur.margemMan){ cur.margem=S.margem||0; const mi=$("#i-mar"); if(mi) mi.value=fmtPct(cur.margem); }
+  cur.margem=S.margem||0;   // margem de segurança vem sempre de Tabelas e encargos
   if(!cur.id && !cur.periodoMan){ cur.periodo=S.periodo||12; const pi=$("#i-per"); if(pi) pi.value=cur.periodo; }
   saveDraft(); renderSum();
 }
@@ -2018,6 +2020,23 @@ $("#zmenu").onkeydown=e=>{ const it=[...$("#zmenu").querySelectorAll("button")];
   else if(e.key==="ArrowUp"){ e.preventDefault(); it[(i-1+it.length)%it.length].focus(); }
   else if(e.key==="Tab"){ zmenu(false); } };
 document.addEventListener("click",e=>{ if(!e.target.closest(".zpop") && !$("#zmenu").hidden) zmenu(false); });
+// menu "Cores": escolhe a paleta do demonstrativo (tela, PDF, impressão e Excel); fica guardada nas configurações
+function corMenu(abrir){ const m=$("#cmenu"), b=$("#btn-cor"); m.hidden=!abrir; b.setAttribute("aria-expanded",abrir);
+  if(abrir){ const it=[...m.querySelectorAll("button")]; (it.find(x=>x.getAttribute("aria-checked")==="true")||it[0]).focus(); } }
+function renderCores(){
+  const atual=S.paleta in PALETAS ? S.paleta : "pastel";
+  $("#cmenu").innerHTML=Object.entries(PALETAS).map(([k,p])=>{ const sw=[p.tema[4],tintHex(p.tema[4],.8),tintHex(p.tema[8],.6),tintHex(p.tema[3],.4)].map(c=>`<i style="background:#${c}"></i>`).join("");
+    return `<button type="button" role="menuitemradio" aria-checked="${k===atual}" data-pal="${k}"><span class="sws" aria-hidden="true">${sw}</span>${p.nome}</button>`; }).join("");
+  $("#cor-dot").style.background="#"+PALETAS[atual].tema[4];
+  $("#cmenu").querySelectorAll("button").forEach(b=>b.onclick=()=>{ S.paleta=b.dataset.pal; saveSettingsSoon(); XS=buildXS(paletaAtual()); renderCores(); renderReport(); corMenu(false); $("#btn-cor").focus(); toast("Cores do demonstrativo: "+paletaAtual().nome); });
+}
+$("#btn-cor").onclick=e=>{ e.stopPropagation(); if($("#cmenu").hidden){ renderCores(); corMenu(true); } else corMenu(false); };
+$("#cmenu").onkeydown=e=>{ const it=[...$("#cmenu").querySelectorAll("button")]; const i=it.indexOf(document.activeElement);
+  if(e.key==="Escape"){ e.preventDefault(); corMenu(false); $("#btn-cor").focus(); }
+  else if(e.key==="ArrowDown"){ e.preventDefault(); it[(i+1)%it.length].focus(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); it[(i-1+it.length)%it.length].focus(); }
+  else if(e.key==="Tab"){ corMenu(false); } };
+document.addEventListener("click",e=>{ if(!e.target.closest(".zpop") && !$("#cmenu").hidden) corMenu(false); });
 (function(){
   const d=document.querySelector(".prevwrap"); let ini=null;
   d.addEventListener("pointerdown",e=>{
@@ -2055,7 +2074,7 @@ $("#imp").onchange=async e=>{
 
 // ao entrar num campo de valor, seleciona tudo para facilitar a digitação
 document.addEventListener("focusin",e=>{ const t=e.target; if(t.matches && t.matches('input[inputmode="decimal"]')) setTimeout(()=>{ try{t.select();}catch(_){} },0); });
-(async()=>{ await initStorage(); XS=buildXS(paletaAtual()); renderAll(); refreshDraftFromTables(true);
+(async()=>{ await initStorage(); XS=buildXS(paletaAtual()); renderCores(); renderAll(); refreshDraftFromTables(true);
   if(S._avisoGDE){ delete S._avisoGDE; saveSettings();
     ask("Nova gratificação: GDE", "<p>O <b>Policial Penal</b> passou a ter a <b>GDE (Gratificação de Dedicação Exclusiva) de 70%</b> do vencimento base, que entra na remuneração, nos encargos, no 13º e nas férias.</p><p class='hint'>Enquanto a lei não estiver valendo, coloque <b>0%</b> em Tabelas e encargos → Exceções → GDE %.</p>", "Entendi"); } })();
 </script>
