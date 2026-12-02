@@ -867,7 +867,7 @@ button.b.lite:hover{background:var(--pri);border-color:var(--pri);color:#fff}
       <label class="f">Encargos patronais<input id="s-pat" inputmode="decimal"></label>
       <label class="f">Auxílio-alimentação por servidor<input id="s-ali" inputmode="decimal"></label>
       <label class="f">Período padrão em meses<input id="s-per" type="number" min="1" max="60" step="1" inputmode="numeric"></label>
-      <label class="f">Margem de segurança (%)<input id="s-mar" inputmode="decimal"></label>
+      <label class="f">Margem de segurança (%), somada à Remuneração<input id="s-mar" inputmode="decimal"></label>
       <label class="f">Lei citada na nota 1<input id="s-lei"></label>
       <label class="f">Cidade da assinatura<input id="s-cid"></label>
     </div>
@@ -1063,8 +1063,7 @@ function setSync(t){ $("#sync").textContent=t; }
 async function initStorage(){
   S = migrateSettings(LS.get("settings") || {});
   IMP = LS.get("impactos") || {};
-  cur = LS.get("draft");
-  if(!cur) cur = blankImpacto();
+  cur = blankImpacto();   // o app abre sempre com o impacto zerado; impactos salvos ficam no Histórico
   // a data do documento abre no dia de hoje em impacto ainda não salvo; impacto salvo guarda a data dele
   if(!cur.congelado && !cur.id) cur.data = todayISO();
   // Integração SIGP: se o sistema definir window.IMPACTO_API, os dados vão para o servidor
@@ -1125,6 +1124,8 @@ async function deleteImpacto(id){
   if(DB){ try{ await DB.collection("impactos").doc(id).delete(); }catch(e){} }
 }
 function saveDraft(){ LS.set("draft",cur); }
+// como o app abre zerado, avisa antes de fechar/recarregar com um impacto não salvo
+window.addEventListener("beforeunload",e=>{ try{ if(cur && estadoImpacto()[0]==="warn"){ e.preventDefault(); e.returnValue=""; } }catch(_){} });
 // Tema claro/escuro: quem decide é o SIGP. Uso: IMPACTO_TEMA("escuro") ou IMPACTO_TEMA("claro").
 // Também aceita ?tema=escuro no endereço (útil quando o app roda num iframe dentro do SIGP).
 window.IMPACTO_TEMA = t => { const esc = /^(escuro|dark)$/i.test(String(t||"")); document.documentElement.setAttribute("data-theme", esc ? "dark" : "light"); };
@@ -1197,7 +1198,7 @@ function calcular(imp){
     out.anual = out.aRem + out.aEnc + out.aAli + out.aTr;
   }
   // margem de segurança sobre o total (é melhor sobrar do que faltar)
-  out.margemPct = Math.max(0, +(imp.margem||0) || 0);
+  out.margemPct = out.regra==="fator" ? 0 : Math.max(0, +(imp.margem||0) || 0);
   out.mgMensal = out.mensal*out.margemPct/100; out.mgAnual = out.anual*out.margemPct/100;
   out.mensalC = out.mensal + out.mgMensal; out.anualC = out.anual + out.mgAnual;
   return out;
@@ -1530,15 +1531,12 @@ function buildGrid(imp){
   x=row(16.5); put(x,"B",47,"TOTAL"); put(x,"C",47,null); merge("B"+R28,"C"+R28);
   put(x,"D",48,r.mensal,`SUM(D${R24}:D${R27})`); put(x,"E",48,r.anual,`SUM(E${R24}:E${R27})`);
   if(r.margemPct>0){
-    const mp=PCT(r.margemPct), RM=R28+1, RT=R28+2;
-    x=row(16.5); put(x,"B",45,`MARGEM DE SEGURANÇA (${fmtPct(r.margemPct)})`); put(x,"C",45,null); merge("B"+RM,"C"+RM);
-    put(x,"D",46,r.mgMensal,`D${R28}*${mp}`); put(x,"E",46,r.mgAnual,`E${R28}*${mp}`);
-    x=row(16.5); put(x,"B",47,"TOTAL COM MARGEM"); put(x,"C",47,null); merge("B"+RT,"C"+RT);
-    put(x,"D",48,r.mensalC,`D${R28}+D${RM}`); put(x,"E",48,r.anualC,`E${R28}+E${RM}`);
-    // custo total mensal/anual do quadro da direita passam a ser os valores com margem
-    const cm=rows[R24-1].c, ca=rows[R25-1].c;
-    cm[R2]={...cm[R2], v:"CUSTO MENSAL C/ MARGEM"}; cm[R4]={...cm[R4], v:r.mensalC, f:`D${RT}`};
-    ca[R2]={...ca[R2], v:"CUSTO ANUAL C/ MARGEM"}; ca[R4]={...ca[R4], v:r.anualC, f:`E${RT}`};
+    // margem de segurança somada à Remuneração - 319004 (o relatório não mostra a margem separada)
+    const mp=PCT(r.margemPct), c24=rows[R24-1].c, c28=rows[R28-1].c, c25=rows[R25-1].c;
+    c24.D={...c24.D, v:r.rem+r.mgMensal, f:`(${sp(K.rem)})*(1+${mp})+SUM(D${R25}:D${R27})*${mp}`};
+    c24.E={...c24.E, v:r.aRem+r.mgAnual, f:`(${sp(K.rem)})*${MF}*(1+${mp})+SUM(E${R25}:E${R27})*${mp}`};
+    c28.D={...c28.D, v:r.mensalC}; c28.E={...c28.E, v:r.anualC};
+    c24[R4]={...c24[R4], v:r.mensalC, f:`D${R28}`}; c25[R4]={...c25[R4], v:r.anualC, f:`E${R28}`};
   }
   row(8.25);
   x=row(16.5); put(x,"A",32,`${p.cidade||""}, ${dataExtenso(imp.data)}`); fill(x,"B",LAST,32); merge("A"+x.r,LAST+x.r);
