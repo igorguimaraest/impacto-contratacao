@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Margem de segurança no impacto</title>
+<style>
+/* memorando simples: preto sobre branco, tabelas bem alinhadas, um tom de destaque discreto */
+:root{--ink:#1F2328;--muted:#5C6470;--line:#D9DCE1;--soft:#F5F2EC;--accent:#8A5A2B;--ok:#2F6B3A;--warn:#9A3B2E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.6 Arial,Helvetica,sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+.top{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:28px}
+.top small{color:var(--muted);font-size:13px}
+h1{font-size:30px;line-height:1.15;margin:6px 0 0}
+h2{font-size:20px;margin:36px 0 10px}
+p{margin:0 0 14px}
+.resumo{background:var(--soft);border-left:4px solid var(--accent);padding:14px 18px;margin:0 0 8px}
+.resumo p:last-child{margin:0}
+table{width:100%;border-collapse:collapse;margin:8px 0 6px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.dif{color:var(--warn);font-weight:700}
+.nota{font-size:13px;color:var(--muted)}
+.opc{border:1px solid var(--line);border-radius:6px;padding:14px 18px;margin:12px 0}
+.opc h3{margin:0 0 6px;font-size:17px}
+.opc ul{margin:6px 0 0;padding-left:20px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.tag.rec{background:#E4EFE6;color:var(--ok)}
+.tag.nao{background:#F6E3DF;color:var(--warn)}
+.scroll{overflow-x:auto}
+@media (max-width:600px){h1{font-size:24px} table{font-size:13px} th,td{padding:6px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <small>Impacto de Contratação · SEAP · dezembro de 2026</small>
+    <h1>Margem de segurança embutida na Remuneração: o que mudou e como ajustar</h1>
+  </div>
+
+  <div class="resumo">
+    <p><b>Em resumo:</b> para que o relatório não mostre a margem separadamente, ela foi somada à rubrica <b>Remuneração - 319004</b>. Os totais finais ficaram corretos e com a margem incluída. Por outro lado, a tabela de cima (a dos cargos) continua mostrando os valores sem margem. Por isso, a soma da tabela de cima não bate mais com o <b>Custo total mensal</b> do quadro de baixo.</p>
+  </div>
+
+  <h2>1. O que foi feito</h2>
+  <p>A margem é um percentual de segurança calculado sobre o <b>custo total</b> do impacto (remuneração, encargos, auxílio-alimentação e auxílio-transporte). Antes, o relatório mostrava duas linhas próprias, "Margem de segurança" e "Total com margem". A pedido da chefia, essas linhas saíram e o valor da margem passou a entrar <b>dentro da Remuneração - 319004</b>, no valor mensal e na despesa total.</p>
+
+  <h2>2. Exemplo</h2>
+  <p>Impacto com 2 Analistas (nível superior) e 1 Assistente de Reinserção Social (nível médio), 12 meses, margem de 5%.</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Natureza de despesa (valor mensal)</th><th class="n">Sem margem</th><th class="n">Com margem embutida</th></tr></thead>
+    <tbody>
+      <tr><td>Remuneração - 319004</td><td class="n">R$ 11.673,38</td><td class="n"><b>R$ 12.625,65</b></td></tr>
+      <tr><td>Auxílio Alimentação - 339046</td><td class="n">R$ 4.500,00</td><td class="n">R$ 4.500,00</td></tr>
+      <tr><td>Auxílio Transporte - 339049</td><td class="n">R$ 303,87</td><td class="n">R$ 303,87</td></tr>
+      <tr><td>Encargos - 339047</td><td class="n">R$ 2.568,14</td><td class="n">R$ 2.568,14</td></tr>
+      <tr class="tot"><td>Total (= Custo total mensal)</td><td class="n">R$ 19.045,39</td><td class="n">R$ 19.997,66</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="nota">A Remuneração recebeu R$ 952,27, que são 5% de R$ 19.045,39. Na despesa total de 12 meses, a margem soma R$ 12.376,67 (total de R$ 259.910,02).</p>
+
+  <h2>3. O que isso ocasionou</h2>
+  <p>A tabela de cima (cargos, vencimentos, encargos, custo de cada cargo) não recebe a margem, porque a margem não é uma parcela de salário. O resultado é este:</p>
+  <div class="scroll">
+  <table>
+    <thead><tr><th>Onde se olha</th><th class="n">Valor mensal</th></tr></thead>
+    <tbody>
+      <tr><td>Soma da tabela de cima (custo dos cargos + transporte + alimentação)</td><td class="n">R$ 19.045,39</td></tr>
+      <tr><td>Custo total mensal do quadro de baixo</td><td class="n">R$ 19.997,66</td></tr>
+      <tr class="tot"><td>Diferença sem explicação no documento</td><td class="n dif">R$ 952,27</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Também a Remuneração da natureza de despesa (R$ 12.625,65) fica maior que a remuneração dos cargos da tabela de cima ("Remuner." × quantidade, R$ 11.673,38). Quem conferir o demonstrativo linha a linha vai encontrar essa diferença e não verá no documento de onde ela vem.</p>
+  <p><b>Importante:</b> os valores totais estão certos e já trazem a reserva. O problema não é de cálculo, é de <b>conferência</b>: as duas partes do documento não fecham entre si.</p>
+
+  <h2>4. Formas de ajustar</h2>
+
+  <div class="opc">
+    <h3>A. Manter como está</h3>
+    <ul>
+      <li>A margem continua embutida e não aparece no documento.</li>
+      <li>A diferença fica concentrada num único ponto: tabela de cima × quadro de baixo.</li>
+      <li>Se alguém questionar, é preciso explicar fora do documento.</li>
+    </ul>
+  </div>
+
+  <div class="opc">
+    <h3>B. Manter embutida e incluir uma nota de rodapé <span class="tag rec">Recomendada</span></h3>
+    <ul>
+      <li>A margem continua dentro da Remuneração, sem linha própria no quadro.</li>
+      <li>Entra uma nota pequena junto às notas 1 e 2, por exemplo: <i>"Nota 3: a rubrica Remuneração inclui reserva técnica de 5% sobre o custo total."</i></li>
+      <li>Quem conferir encontra a explicação no próprio documento, e todas as diferenças ficam justificadas.</li>
+    </ul>
+  </div>
+
+  <div class="opc">
+    <h3>C. Distribuir a margem no custo de cada cargo</h3>
+    <ul>
+      <li>A coluna "Custo total mensal" de cada cargo e a de transporte passam a incluir a margem.</li>
+      <li>A soma da tabela de cima passa a bater com o custo total do quadro de baixo.</li>
+      <li>Em compensação, dentro de cada linha, "Total com encargos × quantidade" deixa de bater com o custo mostrado. A diferença só muda de lugar.</li>
+    </ul>
+  </div>
+
+  <div class="opc">
+    <h3>D. Aumentar o vencimento pela margem <span class="tag nao">Não recomendada</span></h3>
+    <ul>
+      <li>Todas as contas fechariam, porque a margem viraria parte do salário.</li>
+      <li>Mas o vencimento mostrado ficaria diferente do previsto em lei. A Nota 1 do documento diz que o vencimento segue a Lei nº 11.358/2026, então o documento afirmaria algo incorreto.</li>
+    </ul>
+  </div>
+
+  <div class="opc">
+    <h3>E. Voltar a mostrar a margem em linha própria</h3>
+    <ul>
+      <li>Linhas "Margem de segurança" e "Total com margem" no quadro de baixo, como era antes.</li>
+      <li>Tudo fecha e fica transparente, mas a margem fica explícita no documento.</li>
+    </ul>
+  </div>
+
+  <h2>5. Decisão necessária</h2>
+  <p>Escolher uma das formas acima. Qualquer uma delas pode ser aplicada no app em poucos minutos, e vale para a tela, o PDF e o Excel.</p>
+</main>
+</body>
+</html>
